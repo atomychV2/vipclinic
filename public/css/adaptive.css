@@ -712,7 +712,7 @@
     .intro {
         justify-content: flex-start;
         min-height: 0;
-        padding: 128px 0 0;
+        padding: 128px 0 40px;
     }
 
     /* Фото под текстом, верхний край растворяется в фоне */
@@ -723,7 +723,7 @@
         height: auto;
         aspect-ratio: 1200 / 939;
         max-height: 70vh;
-        margin-top: 24px;
+        margin-top: 0;
         background-image: url("../images/main/intro-bg-mobile.jpg");
         background-position: right center;
         background-size: cover;
@@ -751,16 +751,26 @@
 
     .intro___text {
         font-size: clamp(1.05rem, 2.6vw, 1.4rem);
+        margin-bottom: 0;
+    }
+
+    /* Кнопка уезжает под фото: прячем ту, что в тексте, показываем дубль после фото */
+    .intro__content .intro__btn {
+        display: none;
+    }
+
+    .intro__btn.intro__btn--below {
+        display: block;
+        order: 3;
+        box-sizing: border-box;
+        width: min(calc(100% - 80px), 640px);
+        margin: 24px auto 0;
     }
 }
 
 @media (max-width: 600px) {
     .intro {
-        padding: 96px 0 0;
-    }
-
-    .intro::before {
-        margin-top: 8px;
+        padding: 96px 0 32px;
     }
 
     .intro .container {
@@ -773,10 +783,13 @@
 
     .intro___text {
         padding-left: 0;
-        margin-bottom: 32px;
     }
 
     .intro__btn {
         padding: 16px 20px !important;
+    }
+
+    .intro__btn.intro__btn--below {
+        width: calc(100% - 40px);
     }
 }
