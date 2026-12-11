@@ -1,0 +1,22 @@
+---
+description: Как устроена админка и как в неё добавлять раздел
+globs: "{views/adminvip,public/js/admin,public/css/admin}/**/*"
+alwaysApply: false
+---
+
+# Админка
+
+Админка не использует публичные шаблоны, `style.css` и cookie-баннер. Стили только из `public/css/admin/`. В `head` стоит `meta robots none`. Пути абсолютные (`/css/...`, `/js/...`), потому что вкладка открывается во фрейме.
+
+Вход: `/adminvip/login` кладёт JWT в `localStorage` под ключом `VIPCLINIC-ADMINVIP-TOKEN`. Панель `/adminvip/panel` в `isAuthPanel.js` проверяет токен через `POST /adminvip/is-auth` и без него уходит на логин. Запросы вкладок шлют `Authorization: Bearer <token>`.
+
+Панель — меню и один `iframe`. Кнопка меню имеет `data-url`, скрипт `selectTab.js` подставляет адрес `/adminvip/tabs/<data-url>`.
+
+Новый раздел состоит из четырёх вещей, все четыре нужны:
+
+1. Кнопка в `views/adminvip/panel.pug` с `data-url`.
+2. `app.get("/adminvip/tabs/<url>")` в `index.js`, шаблон из `views/adminvip/tabs/`.
+3. Разметка вкладки по образцу `priceTab.pug`: список `.default__list`, кнопки `.edit` и `.delete` с `data-id`, модалка `.tab-modal`.
+4. Скрипт в `public/js/admin/tabs/`. Сохранение — `PUT /private-api/adminvip/...`. При статусе `201` вкладка делает `location.reload()`.
+
+Чтение данных — `GET /api/adminvip/...`. Запись — только `/private-api/adminvip/...` после `verifyTokenSync`. Адрес сохранения десктопной сетки услуг написан с опечаткой `services-dekstop-struct`. Менять написание нельзя: его ждёт и сервер, и `servicesTabStruct.js`.

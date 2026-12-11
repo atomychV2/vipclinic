@@ -1,0 +1,24 @@
+---
+description: Как устроен сервер в index.js
+globs: index.js
+alwaysApply: false
+---
+
+# Сервер
+
+Весь сервер — один `index.js`. Роутеры, контроллеры и новые npm-пакеты не добавлять.
+
+Данные лежат в переменных модуля (`services`, `persons`, `price`, …), их читают из `database/*.json` при старте. Публичные страницы только рендерят Pug и отдают уже загруженные данные. Новую страницу добавлять рядом с `app.get("/")`, `app.get("/price")` и передавать в `res.render` готовые поля, а не читать файлы внутри каждого запроса.
+
+Изменения из админки идут в `/private-api/adminvip/...`. Сначала `Authorization: Bearer` и `verifyTokenSync`. Потом правка массива в памяти, запись файла через `fs.writeFileSync`, сброс кэша и повторный `require`:
+
+```js
+fs.writeFileSync("./database/price.json", JSON.stringify(price));
+delete require.cache[require.resolve("./database/price.json")];
+price = require("./database/price.json");
+res.sendStatus(201);
+```
+
+Без токена ответ `403`. Чтение для админки — `GET /api/adminvip/...` и `res.send(JSON.stringify(...))`.
+
+Новые id и имена файлов — `getRandomCode`. Картинки из data URL — `writeImageFile` в `public/`, старый файл удалять `fs.unlinkSync`. Секреты из `database/admin.json` не логировать и не переносить в другие файлы.
