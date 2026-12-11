@@ -1,0 +1,27 @@
+---
+description: JSON-файлы в database/ — это база, не черновик
+globs: database/**/*.json
+alwaysApply: false
+---
+
+# База в файлах
+
+Отдельной СУБД нет. База — JSON в `database/`. Сервер читает эти файлы в память при старте. Ручная правка файла не видна, пока процесс `node index.js` не перезапущен. Сохранение из админки само перечитывает файл: `writeFileSync`, `delete require.cache`, снова `require`.
+
+Новую сущность не выносить в SQLite, Mongo или отдельный сервис. Новая запись — объект в существующем массиве либо новый файл по уже принятому пути.
+
+| Данные | Файл | Картинки |
+| --- | --- | --- |
+| Услуги, список id | `database/services/servicesInfo.json` | `public/images/services/<id>/` |
+| Страница услуги | `database/services/collection/<id>.json` | тот же каталог |
+| Сетки главной | `servicesDesktopStruct.json`, `servicesMobileStruct.json` | `public/images/main/services/` |
+| Врачи | `database/persons.json` | `public/images/persons/` |
+| До/после | `database/beforeAfter.json` | `public/images/main/before-after/` |
+| Акции | `database/promotions.json` | `public/images/main/promo/` |
+| Прайс | `database/price.json` | `public/docs/prices/` |
+| Ссылки записи и соцсетей | `database/links.json` | нет |
+| Логин админки | `database/admin.json` | нет |
+
+`servicesInfo.shortInfo` и файл в `collection/` описывают одну услугу вместе. Удаление услуги убирает id из `collectionID` и `shortInfo`, файл коллекции, картинки и ячейки обеих сеток. В десктопной сетке освободившуюся ячейку ставить в `"empty"`, а не удалять ключ.
+
+`database/admin.json` содержит хеш пароля и секрет JWT. Не переписывать его целиком, не вставлять в примеры и не коммитить новое содержимое в документацию. Поле `descryption` в короткой карточке услуги и адрес `services-dekstop-struct` не переименовывать.

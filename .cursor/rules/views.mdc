@@ -1,0 +1,27 @@
+---
+description: Как устроены Pug-шаблоны публичного сайта
+globs: views/**/*.pug
+alwaysApply: false
+---
+
+# Шаблоны
+
+Общего layout нет. Новая публичная страница повторяет каркас `views/main.pug`: свой `doctype`, `head` с meta, favicon, `./css/style.css`, `adaptive.css`, `fonts.css`, затем `include modules/header.pug` и в конце `footer.pug` и `cookie.pug`. Скрипты страницы подключать внизу `body`, только те, что ей нужны.
+
+Повторяющийся кусок выносить в `views/modules/<имя>.pug` и подключать `include`. Не создавать `layout.pug`.
+
+Корень блока — класс с именем блока. Внутри `.container`, дальше элементы блока:
+
+```pug
+.intro
+  .container
+    .intro__wrapper
+      section.intro__content
+      .intro__img
+```
+
+Имена: `блок__элемент` и `блок__элемент--модификатор`. Существующие опечатки в классах (`servises`, `hiden`, `descryption`) не переименовывать: на них завязаны CSS и JS.
+
+Текст с разметкой из JSON вставлять через `!{}`, обычный текст через `#{}`. Запись онлайн — `a.btn(href=links.yclients target="_blank")`.
+
+Вторую копию одного и того же текста для мобильной версии добавлять только если так уже сделано в этом блоке (отдельный элемент с `--adaptive`). Для услуг карточки не копировать: одна карточка в `.services-pool`, сетка из слотов.

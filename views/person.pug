@@ -3,7 +3,7 @@ html(lang="ru")
   head
     meta(charset='UTF-8')
     meta(name='viewport' content='width=device-width, initial-scale=1.0')
-    meta(name="descryption" content=person.description)
+    meta(name="description" content=person.description)
     meta(name="keywords" content=person.keywords)
     meta(name="robots" content="all")
     meta(property="og:type" content="website")
@@ -51,6 +51,7 @@ html(lang="ru")
       a.btn.btn--upper(href=person.yclientsLink target="_blank") Записаться онлайн
       
     include modules/footer.pug
+    include modules/cookie.pug
     
     script(src='./js/burger.js')
     script(src='./js/slider.js')

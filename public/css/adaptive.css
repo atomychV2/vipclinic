@@ -58,18 +58,6 @@
         display: block;
     }
 
-    .intro__content {
-        max-width: 600px;
-    }
-
-    .intro__title {
-        font-size: 4.44rem;
-    }
-
-    .intro___text {
-        padding-left: 0;
-    }
-
     .main-about__btn {
         float: right;
     }
@@ -193,35 +181,6 @@
         margin-bottom: 270px;
     }
 
-    .intro__wrapper {
-        flex-direction: column;
-        align-items: start;
-    }
-
-    .intro__content {
-        position: relative;
-        padding-left: 30px;
-        padding-top: 40px;
-    }
-
-    .intro__btn {
-        position: absolute;
-        left: 30px;
-        bottom: -260px;
-        max-width: max-content;
-        padding: 20px 10px !important;
-    }
-
-    .intro___text {
-        margin-bottom: 0;
-    }
-
-    .intro__img {
-        width: 100%;
-        display: flex;
-        justify-content: end;
-    }
-
     .main-about__btn {
         position: absolute;
         bottom: 0;
@@ -237,14 +196,6 @@
 @media (max-width: 900px) {
     html {
         font-size: 15px;
-    }
-
-    .intro__content {
-        max-width: 540px;
-    }
-
-    .intro__title--right {
-        margin-bottom: 50px;
     }
 
     .main-about__title {
@@ -336,7 +287,6 @@
     }
 }
 
-
 @media (max-width: 800px) {
     html {
         font-size: 13px;
@@ -357,10 +307,6 @@
     .btn.btn--close img,
     .btn.btn--burger img {
         width: 20px;
-    }
-
-    .intro__content {
-        max-width: 470px;
     }
 
     .services .item {
@@ -500,7 +446,6 @@
         height: 510px;
     }
 
-
     .team__item {
         height: 504px;
         width: 200px;
@@ -518,10 +463,6 @@
         border: none;
         border-top: 0.5px solid #000;
         text-align: center;
-    }
-
-    .intro__content {
-        max-width: 440px;
     }
 
     .services .item {
@@ -587,22 +528,6 @@
         padding-left: 5px;
     }
     
-    .intro__img img {
-        width: 300px;
-    }
-
-    .intro__btn {
-        bottom: -160px;
-        padding: 11px 7px !important;
-    }
-
-    .intro__title {
-        font-size: 3.8rem;
-    }
-
-    .intro___text {
-        font-size: 1.3rem;
-    }
 
     .panel .logo {
         margin-right: 15px;
@@ -612,18 +537,6 @@
 @media (max-width: 500px) {
     .panel {
         padding: 5px 10px;
-    }
-    .intro__img img {
-        position: relative;
-        right: -50px;
-    }
-
-    .intro__content {
-        padding-left: 0;
-    }
-
-    .intro__btn {
-        left: 0;
     }
 
     .btn.btn--header {
@@ -755,5 +668,115 @@
 
     .contacts__map.contacts__map--adaptive--2 {
         display: block;
+    }
+}
+
+@media (max-width: 700px) {
+    .cookie-banner {
+        padding: 40px 20px 16px;
+    }
+
+    .cookie-banner__inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .cookie-banner__text {
+        font-size: 0.9rem;
+    }
+
+    .cookie-banner__actions {
+        display: contents;
+    }
+
+    .cookie-banner__btn {
+        width: 100%;
+        text-align: center;
+        order: 2;
+    }
+
+    .cookie-banner__close {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        order: 1;
+    }
+}
+
+/*
+    ? Первый экран: на узких экранах текст сверху, коллаж под ним
+*/
+
+@media (max-width: 1050px) {
+    .intro {
+        justify-content: flex-start;
+        min-height: 0;
+        padding: 128px 0 0;
+    }
+
+    /* Фото под текстом, верхний край растворяется в фоне */
+    .intro::before {
+        position: static;
+        order: 2;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1200 / 939;
+        max-height: 70vh;
+        margin-top: 24px;
+        background-image: url("../images/main/intro-bg-mobile.jpg");
+        background-position: right center;
+        background-size: cover;
+        -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 28%);
+        mask-image: linear-gradient(180deg, transparent 0%, #000 28%);
+    }
+
+    .intro::after {
+        display: none;
+    }
+
+    .intro .container {
+        padding: 0 40px;
+    }
+
+    .intro__content {
+        margin: 0 auto;
+        width: min(100%, 640px);
+        max-width: none;
+    }
+
+    .intro__title {
+        font-size: clamp(2.6rem, 9vw, 4.6rem);
+    }
+
+    .intro___text {
+        font-size: clamp(1.05rem, 2.6vw, 1.4rem);
+    }
+}
+
+@media (max-width: 600px) {
+    .intro {
+        padding: 96px 0 0;
+    }
+
+    .intro::before {
+        margin-top: 8px;
+    }
+
+    .intro .container {
+        padding: 0 20px;
+    }
+
+    .intro__title--right {
+        margin-bottom: 32px;
+    }
+
+    .intro___text {
+        padding-left: 0;
+        margin-bottom: 32px;
+    }
+
+    .intro__btn {
+        padding: 16px 20px !important;
     }
 }

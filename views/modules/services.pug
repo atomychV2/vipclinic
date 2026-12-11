@@ -8,46 +8,44 @@
         button.services__btn(data-index='2') аппаратная косметология
         button.services__btn(data-index='3') все услуги
 
+      .services-pool
+        each service in servicesShortInfo.shortInfo
+          .item.service-card(data-service-id=service.id)
+            h3.item__title !{service.name}
+            p.item__text #{service.descryption}
+            a.btn.item__btn(href=service.url) узнать больше
+
+      noscript
+        style.
+          .services-pool { display: flex !important; flex-wrap: wrap; justify-content: center; }
+          .services .services__list { display: none !important; }
+
       section.services__list
         each collection in servicesDesktopStruct
-          .services__list-inner(class=collection.collection == 0 ? 'show' : '', data-index=collection.collection)
+          .services__list-inner(class=collection.collection == 0 ? 'show' : '', data-layout='desktop', data-index=collection.collection)
             each line in collection.lines
               .line
-                if (line.type == "double")
+                if (line.type == "double" && line.cells.big && line.cells.big != "empty")
                   - const bigOrderStyle = 'order: ' + line.bigOrder;
                   .line__part(style=bigOrderStyle)
-                    - const bigCell = servicesShortInfo.shortInfo.filter((el) => el.id == line.cells.big)[0];
-                    - const bigCellBg = 'background-image: url(' + line.bigBgUrl + ')';
-                    - const direct = line.bigDirection ? "direct" : "";
-                    .item.item--big(style=bigCellBg, class=direct)
-                      h3.item__title !{bigCell.name}
-                      p.item__text #{bigCell.descryption}
-                      a(class="btn item__btn", href=bigCell.url) узнать больше
+                    .slot.slot--big(data-service-id=line.cells.big, data-variant='big', data-direct=line.bigDirection ? '1' : '0', data-bg=line.bigBgUrl || '')
                 .line__part
                   each cell in ["0", "1", "2", "3"]
-                    - const cellInfo = servicesShortInfo.shortInfo.filter((el) => el.id == line.cells[cell]);
-                    if (cellInfo.length > 0)
-                      .item
-                        h3.item__title !{cellInfo[0].name}
-                        p.item__text #{cellInfo[0].descryption}
-                        a(class="btn item__btn", href=cellInfo[0].url) узнать больше
+                    - const cellId = line.cells[cell];
+                    if (cellId && cellId != "empty")
+                      .slot(data-service-id=cellId)
                     else
                       .item.item--empty
-                      
+
       section.services__list.services__list--adaptive
         each collection in servicesMobileStruct
-          .services__list-inner(class=collection.collection == 0 ? 'show' : '', data-index=`a${collection.collection}`)
-            each item in collection.items 
+          .services__list-inner(class=collection.collection == 0 ? 'show' : '', data-layout='mobile', data-index=collection.collection)
+            each item in collection.items
               if (item.type == "default")
-                - const itemInfo = servicesShortInfo.shortInfo.filter((service) => service.id == item.id)[0];
-                .item
-                  h3.item__title #{itemInfo.name}
-                  p.item__text #{itemInfo.descryption}
-                  a(class="btn item__btn", href=itemInfo.url) узнать больше
+                .slot(data-service-id=item.id)
               else if (item.type == "photo")
                 .item.item--photo
-                  img(src=item.url)
-                
+                  img(src=item.url, alt='')
 
       .person__btn-wrapper
         a.btn.btn--upper.services__main-btn(href=links.yclients target="_blank") Записаться онлайн
