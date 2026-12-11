@@ -135,7 +135,7 @@ app.get("/adminvip/tabs/price", (req, res) => {
 });
 
 app.get("/adminvip/tabs/links", (req, res) => {
-  res.render("linksTab", links);
+  res.render("linksTab", { ...links });
 });
 
 app.get("/adminvip/tabs/settings", (req, res) => {
@@ -246,7 +246,7 @@ app.post("/private-api/adminvip/change-password", (req, res) => {
         fs.writeFileSync("./database/admin.json", JSON.stringify(adminDATA));
         console.log("password changed!!!");
       } else {
-        res.sendStatus(403);
+        return res.sendStatus(403);
       }
 
       //! Отправка ответа на клиент
@@ -685,8 +685,8 @@ app.put("/private-api/adminvip/services-list", (req, res) => {
         services.push(currentService);
         services.sort((a, b) => {
           return (
-            servicesInfo.collectionID.indexOf(a) -
-            servicesInfo.collectionID.indexOf(b)
+            servicesInfo.collectionID.indexOf(a.id) -
+            servicesInfo.collectionID.indexOf(b.id)
           );
         });
 
@@ -778,8 +778,7 @@ app.put("/private-api/adminvip/persons", (req, res) => {
           currentElement.photo = path;
         }
 
-        currentElement.content.education = req.body.content.education;
-        currentElement.content.skills = req.body.content.skills;
+        currentElement.content.content = req.body.content.content;
 
         currentElement.content.firstname = req.body.content.firstname;
         currentElement.content.secondname = req.body.content.secondname;
@@ -848,7 +847,7 @@ app.put("/private-api/adminvip/before-after", (req, res) => {
           currentElement.url = path;
         }
 
-        if (req.body.text) {
+        if (req.body.text !== undefined) {
           currentElement.text = req.body.text;
         }
 
