@@ -368,6 +368,11 @@ a.none-style {
   text-align: center;
 }
 
+/* Дубль кнопки под фото, показывается только на узких экранах */
+.intro__btn.intro__btn--below {
+  display: none;
+}
+
 @keyframes intro-fade {
   from { opacity: 0; }
   to { opacity: 1; }
